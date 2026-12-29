@@ -1,0 +1,26 @@
+{
+  "name": "aurenis-cms",
+  "version": "1.0.0",
+  "description": "Aurenis Danışmanlık — Kozmetik ve Kişisel Bakım Turquality Danışmanlığı Özel İçerik Yönetim Sistemi (MBIL 215 Final Projesi)",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "node build.js",
+    "start": "node server.js",
+    "lint:rules": "npx eslint firestore.rules"
+  },
+  "dependencies": {
+    "@googlemaps/js-api-loader": "^2.0.2",
+    "express": "^4.21.2",
+    "firebase-admin": "^13.4.0",
+    "sanitize-html": "^2.14.0"
+  },
+  "devDependencies": {
+    "@firebase/eslint-plugin-security-rules": "0.0.2",
+    "esbuild": "^0.25.5",
+    "eslint": "^9.25.0",
+    "firebase": "^11.10.0"
+  }
+}

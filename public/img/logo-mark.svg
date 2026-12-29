@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Aurenis">
+  <defs>
+    <linearGradient id="au-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D9B77E"/>
+      <stop offset="0.55" stop-color="#B8915A"/>
+      <stop offset="1" stop-color="#8E6A3A"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="31" fill="#2B1F24"/>
+  <circle cx="32" cy="32" r="27.2" fill="none" stroke="url(#au-gold)" stroke-width="0.9" opacity="0.85"/>
+  <!-- Damla (serum) silueti -->
+  <path d="M32 11.5 C37.6 20.2 44.2 28.4 44.2 37.6 A12.2 12.2 0 0 1 19.8 37.6 C19.8 28.4 26.4 20.2 32 11.5 Z" fill="none" stroke="url(#au-gold)" stroke-width="2.1" stroke-linejoin="round"/>
+  <!-- A harfinin bacakları -->
+  <path d="M32 16.8 L25.3 46.4 M32 16.8 L38.7 46.4" fill="none" stroke="url(#au-gold)" stroke-width="2.1" stroke-linecap="round"/>
+  <!-- Gül yaprağı yatay çizgi -->
+  <path d="M25.6 37.2 Q32 32.4 38.4 37.2 Q32 40.4 25.6 37.2 Z" fill="url(#au-gold)"/>
+</svg>

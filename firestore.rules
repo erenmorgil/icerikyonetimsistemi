@@ -1,0 +1,72 @@
+rules_version = '2';
+
+// Assumed Data Model (all collections are accessed strictly server-side via firebase-admin/firestore in server.js & lib/db.js):
+// - /settings/{docId} (docId: 'site'): siteName (string <=120), slogan/address/workingHours/videoTitle/videoText/footerText/projectNote (localized maps {tr, en}), phone (string <=40), email (string <=120), website (string <=120), mapQuery (string <=200), videoUrl/videoPoster (string <=500), updatedAt (string)
+// - /pages/{pageId} (pageId in home|corporate|services|team|gallery|articles|contact): order (int), menuTitle/title/subtitle/body/seoDescription (localized maps {tr, en}), image (string <=500), updatedAt (string)
+// - /services/{serviceId}: order (int), published (bool), image (string <=500), title/summary/body (localized maps {tr, en}), updatedAt (string)
+// - /team/{memberId}: order (int), published (bool), name (string <=120), photo (string <=500), role/bio (localized maps {tr, en}), email (string <=120), linkedin (string <=300), updatedAt (string)
+// - /gallery/{itemId}: order (int), published (bool), type ('image'|'video'), src/poster (string <=500), title/description (localized maps {tr, en}), updatedAt (string)
+// - /articles/{articleId}: published (bool), date (YYYY-MM-DD), author (string <=120), image (string <=500), slug/title/category/excerpt/body (localized maps {tr, en}), tags ({tr: list<string>, en: list<string>}), updatedAt (string)
+// - /messages/{messageId}: name (string <=120), email (string <=160), company (string <=160), phone (string <=40), subject (string <=200), message (string <=4000), lang ('tr'|'en'), status ('new'|'read'|'archived'), createdAt (string)
+// - /media/{mediaId}: filename (string <=160), mimeType ('image/jpeg'|'image/png'|'image/webp'), dataBase64 (string <=700000), createdAt (string)
+//
+// Access Matrix:
+// All browser traffic communicates exclusively with server.js (SSR pages, validated POST /api/contact, and /api/admin/* protected by Firebase Admin verifyIdToken + exact admin email check).
+// The browser client never uses the Firestore Web SDK directly; therefore direct client access to every collection is denied (server-only via Admin SDK).
+// - /settings/{docId}   -> get, list, create, update, delete: server only (deny all client access)
+// - /pages/{pageId}     -> get, list, create, update, delete: server only (deny all client access)
+// - /services/{id}      -> get, list, create, update, delete: server only (deny all client access)
+// - /team/{id}          -> get, list, create, update, delete: server only (deny all client access)
+// - /gallery/{id}       -> get, list, create, update, delete: server only (deny all client access)
+// - /articles/{id}      -> get, list, create, update, delete: server only (deny all client access)
+// - /messages/{id}      -> get, list, create, update, delete: server only (deny all client access; protects visitor PII)
+// - /media/{id}         -> get, list, create, update, delete: server only (deny all client access; served via /media/:id)
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global site configuration — server-managed via Admin SDK
+    match /settings/{docId} {
+      allow read, write: if false;
+    }
+
+    // Editable bilingual CMS pages — server-managed via Admin SDK
+    match /pages/{pageId} {
+      allow read, write: if false;
+    }
+
+    // Consulting services catalog — server-managed via Admin SDK
+    match /services/{serviceId} {
+      allow read, write: if false;
+    }
+
+    // Consultant profiles — server-managed via Admin SDK
+    match /team/{memberId} {
+      allow read, write: if false;
+    }
+
+    // Photo & video gallery entries — server-managed via Admin SDK
+    match /gallery/{itemId} {
+      allow read, write: if false;
+    }
+
+    // Bilingual blog articles — server-managed via Admin SDK
+    match /articles/{articleId} {
+      allow read, write: if false;
+    }
+
+    // Visitor contact inquiries (contains PII) — server-managed via Admin SDK
+    match /messages/{messageId} {
+      allow read, write: if false;
+    }
+
+    // Admin-uploaded media blobs — server-managed via Admin SDK
+    match /media/{mediaId} {
+      allow read, write: if false;
+    }
+
+    // Default deny for any other path
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

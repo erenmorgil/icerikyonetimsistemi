@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 88" role="img" aria-label="Aurenis Danışmanlık">
+  <defs>
+    <linearGradient id="au-gold-full" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#DFC089"/>
+      <stop offset="0.55" stop-color="#B8915A"/>
+      <stop offset="1" stop-color="#8B6636"/>
+    </linearGradient>
+  </defs>
+  <!-- Emblem -->
+  <g transform="translate(8, 12)">
+    <circle cx="32" cy="32" r="31" fill="#2B1F24"/>
+    <circle cx="32" cy="32" r="27.2" fill="none" stroke="url(#au-gold-full)" stroke-width="0.95" opacity="0.85"/>
+    <path d="M32 11.5 C37.6 20.2 44.2 28.4 44.2 37.6 A12.2 12.2 0 0 1 19.8 37.6 C19.8 28.4 26.4 20.2 32 11.5 Z" fill="none" stroke="url(#au-gold-full)" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M32 16.8 L25.3 46.4 M32 16.8 L38.7 46.4" fill="none" stroke="url(#au-gold-full)" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M25.6 37.2 Q32 32.4 38.4 37.2 Q32 40.4 25.6 37.2 Z" fill="url(#au-gold-full)"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="88" y="45" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-weight="600" letter-spacing="6.5" fill="#2B1F24">AURENIS</text>
+  <line x1="89" y1="53.5" x2="342" y2="53.5" stroke="#B8915A" stroke-width="0.9" opacity="0.65"/>
+  <text x="90" y="69" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="500" letter-spacing="4.2" fill="#7D5C34">TURQUALITY DANIŞMANLIK</text>
+</svg>
